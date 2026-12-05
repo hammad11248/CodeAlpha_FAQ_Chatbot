@@ -1,0 +1,927 @@
+{
+  "metadata": {
+    "title": "NovaPulse AI Workspace — Customer & Product FAQ Knowledge Base",
+    "version": "1.0.0",
+    "schema_version": "1.0",
+    "total_entries": 30,
+    "description": "Structured FAQ knowledge base designed for hybrid retrieval (keyword, TF-IDF/BM25, and semantic matching), category filtering, explainable match reasons, and guided follow-up discovery."
+  },
+  "categories": [
+    {
+      "id": "account-access",
+      "name": "Account & Access",
+      "description": "Sign-up, login methods, password recovery, two-factor authentication, and workspace roles.",
+      "starter_question_ids": ["faq-acc-001", "faq-acc-002", "faq-acc-004"]
+    },
+    {
+      "id": "billing-subscriptions",
+      "name": "Billing & Subscriptions",
+      "description": "Plans, upgrades, invoices, payment methods, cancellations, and refunds.",
+      "starter_question_ids": ["faq-bil-001", "faq-bil-003", "faq-bil-005"]
+    },
+    {
+      "id": "features-usage",
+      "name": "Features & Usage",
+      "description": "AI assistant capabilities, file uploads, prompt limits, shared workspaces, and exports.",
+      "starter_question_ids": ["faq-fea-001", "faq-fea-002", "faq-fea-006"]
+    },
+    {
+      "id": "integrations-api",
+      "name": "Integrations & API",
+      "description": "API keys, rate limits, webhooks, Slack/CRM connectors, and developer tooling.",
+      "starter_question_ids": ["faq-int-001", "faq-int-002", "faq-int-004"]
+    },
+    {
+      "id": "troubleshooting-performance",
+      "name": "Troubleshooting & Performance",
+      "description": "Slow responses, upload failures, browser cache issues, and outage status checks.",
+      "starter_question_ids": ["faq-trb-001", "faq-trb-003", "faq-trb-005"]
+    },
+    {
+      "id": "privacy-security",
+      "name": "Privacy, Security & Compliance",
+      "description": "Data retention, AI training opt-out, encryption, GDPR/SOC 2, and account deletion.",
+      "starter_question_ids": ["faq-sec-001", "faq-sec-002", "faq-sec-004"]
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-acc-001",
+      "category": "Account & Access",
+      "question": "How do I create an account and verify my email address?",
+      "alternative_phrasings": [
+        "How do I sign up for a new account?",
+        "I didn't receive my verification email after registering",
+        "Can I register using Google or Microsoft instead of a password?"
+      ],
+      "answer": "Click **Sign Up** on the login page and register with either your work email or single sign-on (Google or Microsoft). If you register with an email and password, we send a 6-digit verification code valid for 15 minutes. Next step: if the code hasn't arrived within 2 minutes, check your Spam/Promotions folder and click **Resend verification email** on the confirmation screen, or ask about troubleshooting sign-in emails if your corporate firewall blocks automated mail.",
+      "keywords": [
+        "sign up",
+        "register",
+        "create account",
+        "new user",
+        "email verification",
+        "confirmation code",
+        "onboarding",
+        "google sso",
+        "microsoft login"
+      ],
+      "tags": ["onboarding", "registration", "email-verification", "sso"],
+      "related_ids": ["faq-acc-002", "faq-acc-003", "faq-bil-001"],
+      "follow_up_prompts": [
+        "What login methods are supported?",
+        "How do I reset my password?",
+        "What is included in the free plan?"
+      ]
+    },
+    {
+      "id": "faq-acc-002",
+      "category": "Account & Access",
+      "question": "How do I reset a forgotten password or regain access to my account?",
+      "alternative_phrasings": [
+        "I forgot my password and can't log in",
+        "Password reset link is expired or not working",
+        "Locked out of my account, how do I get back in?"
+      ],
+      "answer": "On the login screen, select **Forgot password?**, enter your registered email, and follow the reset link sent to your inbox (valid for 30 minutes). If your account was originally created via Google or Microsoft SSO, you won't have a standalone password—use the **Continue with Google/Microsoft** button instead. Next step: if you are locked out after too many failed attempts, wait 15 minutes before retrying, or enable two-factor authentication afterward under **Settings > Security** to protect your account.",
+      "keywords": [
+        "forgot password",
+        "reset password",
+        "locked out",
+        "cant login",
+        "unable to sign in",
+        "expired link",
+        "account recovery",
+        "login issue"
+      ],
+      "tags": ["password-reset", "account-recovery", "login"],
+      "related_ids": ["faq-acc-001", "faq-acc-003", "faq-trb-002"],
+      "follow_up_prompts": [
+        "How do I set up two-factor authentication?",
+        "Why am I getting a login error?",
+        "How do I change my account email address?"
+      ]
+    },
+    {
+      "id": "faq-acc-003",
+      "category": "Account & Access",
+      "question": "How do I enable or manage two-factor authentication (2FA)?",
+      "alternative_phrasings": [
+        "How can I turn on MFA or authenticator app security?",
+        "I lost my 2FA phone, how do I use backup codes?",
+        "Is two-step verification required for team accounts?"
+      ],
+      "answer": "Go to **Settings > Security > Two-Factor Authentication** and scan the QR code with an authenticator app such as Google Authenticator, 1Password, or Authy. Once verified, download and store your 10 single-use recovery codes somewhere safe outside your phone. Next step: if you lose access to your authenticator device, sign in using one of those recovery codes, or ask your Workspace Admin to reset your 2FA session from the **Team Members** panel.",
+      "keywords": [
+        "2fa",
+        "mfa",
+        "two-factor",
+        "multi-factor",
+        "authenticator app",
+        "qr code",
+        "backup codes",
+        "recovery codes",
+        "lost phone",
+        "otp"
+      ],
+      "tags": ["2fa", "mfa", "security-settings", "account-recovery"],
+      "related_ids": ["faq-acc-002", "faq-acc-004", "faq-sec-002"],
+      "follow_up_prompts": [
+        "How do team roles and permissions work?",
+        "How is my account data protected?",
+        "How do I reset a forgotten password?"
+      ]
+    },
+    {
+      "id": "faq-acc-004",
+      "category": "Account & Access",
+      "question": "How do I invite team members and assign roles or permissions?",
+      "alternative_phrasings": [
+        "How can I add coworkers to my workspace?",
+        "What is the difference between Admin, Editor, and Viewer roles?",
+        "How do I remove someone who left the company?"
+      ],
+      "answer": "Workspace Admins can add members under **Workspace Settings > Members > Invite People** by entering email addresses or sharing a domain-restricted invite link. Available roles are **Owner** (billing and deletion rights), **Admin** (member and integration management), **Editor** (create and edit shared projects), and **Viewer** (read-only access). Next step: when a teammate leaves, click the three-dot menu next to their name and choose **Revoke Access**—this immediately invalidates their active sessions while preserving their shared files in the workspace.",
+      "keywords": [
+        "invite team",
+        "add user",
+        "members",
+        "roles",
+        "permissions",
+        "admin",
+        "editor",
+        "viewer",
+        "remove user",
+        "revoke access",
+        "seat management"
+      ],
+      "tags": ["team-management", "rbac", "permissions", "collaboration"],
+      "related_ids": ["faq-acc-005", "faq-bil-002", "faq-fea-004"],
+      "follow_up_prompts": [
+        "How does per-seat billing work when adding members?",
+        "Can we configure enterprise SSO/SAML?",
+        "How do shared folders and workspaces work?"
+      ]
+    },
+    {
+      "id": "faq-acc-005",
+      "category": "Account & Access",
+      "question": "How do I change my profile email address or configure Enterprise SSO (SAML)?",
+      "alternative_phrasings": [
+        "Can I update my email to a new company address?",
+        "Do you support Okta, Azure AD, or SAML single sign-on?",
+        "How do I switch my login email?"
+      ],
+      "answer": "To update a personal email, open **Profile > Account Details > Change Email** and confirm the verification link sent to your new address (if you signed up via SSO, update the email with your identity provider first). For organization-wide authentication, Enterprise plans support **SAML 2.0** and **SCIM provisioning** with Okta, Microsoft Entra ID (Azure AD), and Google Workspace. Next step: Workspace Owners can download our SAML metadata XML under **Workspace Settings > Authentication** or request an Enterprise trial from the Billing page.",
+      "keywords": [
+        "change email",
+        "update email",
+        "sso",
+        "saml",
+        "okta",
+        "azure ad",
+        "entra id",
+        "scim",
+        "identity provider",
+        "enterprise login"
+      ],
+      "tags": ["sso", "saml", "profile-settings", "enterprise"],
+      "related_ids": ["faq-acc-004", "faq-bil-001", "faq-sec-002"],
+      "follow_up_prompts": [
+        "What plans include Enterprise SSO?",
+        "How do I invite team members?",
+        "What compliance certifications do you hold?"
+      ]
+    },
+    {
+      "id": "faq-bil-001",
+      "category": "Billing & Subscriptions",
+      "question": "What pricing plans are available and what is included in the Free tier?",
+      "alternative_phrasings": [
+        "How much does NovaPulse cost?",
+        "Is there a free plan or trial before paying?",
+        "Compare Starter, Pro, Team, and Enterprise tiers"
+      ],
+      "answer": "We offer four plans: **Free** ($0/month, up to 50 AI queries/day and 3 active projects), **Pro** ($19/month per user, unlimited standard queries, file analysis, and priority speed), **Team** ($29/user/month, shared workspaces, admin roles, and Slack/API integrations), and **Enterprise** (custom pricing with SAML SSO, higher API quotas, and dedicated SLA). Annual billing saves **20%** on Pro and Team plans. Next step: review your current usage meter under **Settings > Plan & Usage** to see whether Pro or Team fits your workflow best.",
+      "keywords": [
+        "pricing",
+        "plans",
+        "cost",
+        "free tier",
+        "trial",
+        "pro plan",
+        "team plan",
+        "enterprise",
+        "annual discount",
+        "subscription tiers"
+      ],
+      "tags": ["pricing", "plans", "free-tier", "comparison"],
+      "related_ids": ["faq-bil-002", "faq-fea-003", "faq-acc-005"],
+      "follow_up_prompts": [
+        "How do I upgrade or add seats?",
+        "What are the daily message and file limits?",
+        "Which payment methods do you accept?"
+      ]
+    },
+    {
+      "id": "faq-bil-002",
+      "category": "Billing & Subscriptions",
+      "question": "How do I upgrade, downgrade, or add seats to my subscription?",
+      "alternative_phrasings": [
+        "How can I switch from monthly to annual billing?",
+        "Will I get charged immediately if I add another team seat?",
+        "How do I downgrade to the Free plan?"
+      ],
+      "answer": "Navigate to **Settings > Billing > Manage Plan** to switch tiers, toggle monthly/annual billing, or adjust seat counts. Upgrades and newly added seats take effect immediately and are **prorated** for the remainder of your current billing cycle. Downgrades and seat removals take effect at the end of your current billing period so you keep full access until then. Next step: before downgrading to Free, archive or export projects beyond the 3-project limit so nothing becomes read-only unexpectedly.",
+      "keywords": [
+        "upgrade",
+        "downgrade",
+        "change plan",
+        "add seats",
+        "remove seats",
+        "prorated",
+        "proration",
+        "monthly to annual",
+        "switch tier"
+      ],
+      "tags": ["plan-change", "seats", "proration", "subscriptions"],
+      "related_ids": ["faq-bil-001", "faq-bil-004", "faq-fea-006"],
+      "follow_up_prompts": [
+        "How do I export my data before downgrading?",
+        "How do cancellations and refunds work?",
+        "Where can I download my invoices?"
+      ]
+    },
+    {
+      "id": "faq-bil-003",
+      "category": "Billing & Subscriptions",
+      "question": "What payment methods do you accept and how do I update my card?",
+      "alternative_phrasings": [
+        "Can I pay with PayPal, Apple Pay, or ACH bank transfer?",
+        "My credit card was declined—how do I retry payment?",
+        "Where do I change my billing card?"
+      ],
+      "answer": "We accept all major credit/debit cards (Visa, Mastercard, American Express), Apple Pay, Google Pay, and—for annual Team or Enterprise contracts over $1,000—ACH/wire invoice billing. To update a card or retry a failed charge, open **Settings > Billing > Payment Methods**, add your new card, and click **Set as Default**. Next step: if a payment failed, click **Retry Invoice** right beside the unpaid bill to restore full workspace features immediately.",
+      "keywords": [
+        "payment method",
+        "credit card",
+        "debit card",
+        "card declined",
+        "failed payment",
+        "update card",
+        "ach",
+        "wire transfer",
+        "invoice billing",
+        "apple pay"
+      ],
+      "tags": ["payments", "credit-card", "failed-payment", "billing-settings"],
+      "related_ids": ["faq-bil-005", "faq-bil-002", "faq-bil-004"],
+      "follow_up_prompts": [
+        "Where do I find my receipts and tax invoices?",
+        "How do I add a VAT or tax ID to my invoice?",
+        "What happens if a payment fails repeatedly?"
+      ]
+    },
+    {
+      "id": "faq-bil-004",
+      "category": "Billing & Subscriptions",
+      "question": "How do I cancel my subscription and what is your refund policy?",
+      "alternative_phrasings": [
+        "How do I stop auto-renewal?",
+        "Can I get my money back if I forgot to cancel?",
+        "Request a refund for an accidental renewal"
+      ],
+      "answer": "You can cancel auto-renewal anytime under **Settings > Billing > Cancel Subscription**; your paid features remain active until the end of the current cycle, after which your workspace moves to the Free tier without deleting your data. We offer a **14-day full refund** on initial monthly or annual purchases and within **7 days** of an unwanted annual renewal if no heavy usage occurred after renewal. Next step: after canceling, save your confirmation number or ask our billing team inside **Help > Billing Support** if you qualify for a refund review.",
+      "keywords": [
+        "cancel subscription",
+        "stop renewal",
+        "auto-renew",
+        "refund",
+        "money back",
+        "refund policy",
+        "accidental charge",
+        "unsubscribe"
+      ],
+      "tags": ["cancellation", "refunds", "auto-renewal", "policy"],
+      "related_ids": ["faq-bil-002", "faq-bil-005", "faq-sec-004"],
+      "follow_up_prompts": [
+        "Will my data be deleted if I cancel?",
+        "How do I permanently delete my account?",
+        "Where do I download past invoices?"
+      ]
+    },
+    {
+      "id": "faq-bil-005",
+      "category": "Billing & Subscriptions",
+      "question": "Where can I download invoices and add a company VAT or tax ID?",
+      "alternative_phrasings": [
+        "I need a PDF receipt for expense reimbursement",
+        "How do I add our company billing address and VAT number?",
+        "Can invoices be emailed automatically to finance@company.com?"
+      ],
+      "answer": "All historical receipts and itemized PDF invoices are stored in **Settings > Billing > Billing History**. Before downloading, click **Billing Details** to add your legal company name, billing address, PO number, or VAT/GST/EIN tax ID—those fields appear automatically on future invoices and can be regenerated onto your latest unpaid invoice. Next step: add an alternate **Billing Email** (such as `finance@yourcompany.com`) on the same page so every monthly receipt is sent directly to your accounting team.",
+      "keywords": [
+        "invoice",
+        "receipt",
+        "pdf",
+        "tax id",
+        "vat",
+        "gst",
+        "ein",
+        "expense report",
+        "billing history",
+        "billing email",
+        "po number"
+      ],
+      "tags": ["invoices", "receipts", "tax-id", "accounting"],
+      "related_ids": ["faq-bil-003", "faq-bil-001", "faq-acc-004"],
+      "follow_up_prompts": [
+        "Do you offer annual invoice / wire billing?",
+        "How do I update my payment card?",
+        "Who has permission to view billing settings?"
+      ]
+    },
+    {
+      "id": "faq-fea-001",
+      "category": "Features & Usage",
+      "question": "How does the AI assistant work and what tasks is it best at?",
+      "alternative_phrasings": [
+        "What can NovaPulse AI actually do?",
+        "Tips for getting better, more accurate AI answers",
+        "Can it cite sources or browse live documentation?"
+      ],
+      "answer": "NovaPulse AI combines conversational reasoning with your uploaded documents and connected tools to draft content, summarize long reports, extract structured tables, debug code, and answer customer or internal knowledge questions with inline citations. For best results, include your target audience, desired format (e.g., bullet points or JSON), and any constraints in one clear prompt. Next step: try uploading a reference document or pinning **Custom Instructions** in your project settings so the assistant remembers your preferred tone and formatting automatically.",
+      "keywords": [
+        "how it works",
+        "capabilities",
+        "use cases",
+        "prompt tips",
+        "citations",
+        "ai assistant",
+        "summarize",
+        "drafting",
+        "custom instructions"
+      ],
+      "tags": ["ai-capabilities", "prompting", "getting-started", "citations"],
+      "related_ids": ["faq-fea-002", "faq-fea-003", "faq-fea-005"],
+      "follow_up_prompts": [
+        "What file types can I upload for analysis?",
+        "How do I verify accuracy or reduce hallucinations?",
+        "What are the usage limits per plan?"
+      ]
+    },
+    {
+      "id": "faq-fea-002",
+      "category": "Features & Usage",
+      "question": "Which file types and sizes can I upload for the AI to read?",
+      "alternative_phrasings": [
+        "Can I upload PDFs, Excel spreadsheets, or Word docs?",
+        "What is the maximum file size limit for attachments?",
+        "Can the chatbot analyze images or screenshots?"
+      ],
+      "answer": "You can attach **PDF, DOCX, TXT, Markdown, CSV, XLSX, JSON**, and image files (**PNG, JPG, WebP**). Free accounts support up to **10 MB per file** (max 3 files per chat), while Pro and Team accounts support up to **50 MB per file** (up to 20 files per project knowledge base). Next step: for scanned PDFs with images of text, toggle **Enable OCR Parsing** in the upload dialog, or split spreadsheets larger than 50 MB into filtered CSVs before uploading.",
+      "keywords": [
+        "file upload",
+        "pdf",
+        "csv",
+        "excel",
+        "xlsx",
+        "docx",
+        "word",
+        "images",
+        "screenshot",
+        "max size",
+        "file limit",
+        "ocr"
+      ],
+      "tags": ["file-uploads", "documents", "ocr", "limits"],
+      "related_ids": ["faq-fea-001", "faq-trb-003", "faq-sec-001"],
+      "follow_up_prompts": [
+        "Why did my file upload fail or time out?",
+        "Are uploaded files used to train AI models?",
+        "How do I organize files inside a shared project?"
+      ]
+    },
+    {
+      "id": "faq-fea-003",
+      "category": "Features & Usage",
+      "question": "What are the daily message, token, and context window limits?",
+      "alternative_phrasings": [
+        "Why did I hit a usage cap or rate limit in chat?",
+        "How much text can the AI remember in one conversation?",
+        "When do daily prompt quotas reset?"
+      ],
+      "answer": "Free accounts include **50 messages per day** with a **32K-token** context window (~24,000 words per thread), resetting daily at **00:00 UTC**. Pro and Team plans offer **unlimited standard messages** and a **128K-token** context window (~95,000 words), plus a monthly allowance of high-compute Deep Analysis runs. Next step: when a long thread approaches the context limit, click **Summarize & Start Fresh** in the chat header to carry key decisions into a clean thread without losing continuity.",
+      "keywords": [
+        "usage limit",
+        "quota",
+        "message limit",
+        "token limit",
+        "context window",
+        "reset time",
+        "rate limit",
+        "cap reached",
+        "memory"
+      ],
+      "tags": ["quotas", "context-window", "limits", "usage"],
+      "related_ids": ["faq-bil-001", "faq-fea-001", "faq-trb-001"],
+      "follow_up_prompts": [
+        "How do I check my remaining quota?",
+        "How do I upgrade to remove daily limits?",
+        "Why are long conversations slowing down?"
+      ]
+    },
+    {
+      "id": "faq-fea-004",
+      "category": "Features & Usage",
+      "question": "How do shared workspaces, project folders, and conversation links work?",
+      "alternative_phrasings": [
+        "Can my team see my private chats?",
+        "How do I share a specific AI chat with a colleague?",
+        "Organizing chats into folders or shared spaces"
+      ],
+      "answer": "Chats you start under **Personal** stay completely private to you unless you explicitly share them. To collaborate, create a **Shared Project** on the Team plan—members invited to that project can view pinned documents, custom prompts, and shared threads. You can also generate a view-only link for any single conversation via **Share > Create Link**. Next step: review the lock icon at the top of any thread to confirm whether it is **Private**, **Team-Visible**, or **Public Link** before posting sensitive data.",
+      "keywords": [
+        "shared workspace",
+        "collaboration",
+        "folders",
+        "share link",
+        "private chats",
+        "visibility",
+        "team space",
+        "projects"
+      ],
+      "tags": ["collaboration", "workspaces", "sharing", "privacy-controls"],
+      "related_ids": ["faq-acc-004", "faq-fea-006", "faq-sec-001"],
+      "follow_up_prompts": [
+        "How do I invite teammates and set permissions?",
+        "How do I export a shared conversation?",
+        "How is workspace data kept secure?"
+      ]
+    },
+    {
+      "id": "faq-fea-005",
+      "category": "Features & Usage",
+      "question": "Which languages are supported and how accurate is the AI on technical topics?",
+      "alternative_phrasings": [
+        "Can the chatbot reply in Spanish, French, Arabic, or Japanese?",
+        "How do I avoid AI hallucinations or verify facts?",
+        "Does it understand code and domain jargon?"
+      ],
+      "answer": "NovaPulse supports **35+ languages**—including English, Spanish, French, German, Portuguese, Arabic, Hindi, Japanese, and Korean—and automatically responds in the language you write in unless you specify otherwise. To minimize errors or hallucinations on technical or policy questions, attach your source documents or toggle **Strict Grounding Mode** so the AI cites exact passages and says when an answer isn't found. Next step: click any inline citation badge in a reply to inspect the exact source paragraph before sharing outputs externally.",
+      "keywords": [
+        "languages",
+        "multilingual",
+        "translation",
+        "accuracy",
+        "hallucinations",
+        "fact check",
+        "grounding",
+        "citations",
+        "technical"
+      ],
+      "tags": ["multilingual", "accuracy", "grounding", "quality"],
+      "related_ids": ["faq-fea-001", "faq-fea-002", "faq-trb-004"],
+      "follow_up_prompts": [
+        "How do I upload reference documents for grounded answers?",
+        "What should I do if the AI gives an outdated or wrong answer?",
+        "Can I set a default response language in Custom Instructions?"
+      ]
+    },
+    {
+      "id": "faq-fea-006",
+      "category": "Features & Usage",
+      "question": "How do I export chats, reports, or my entire workspace history?",
+      "alternative_phrasings": [
+        "Can I download a conversation as Markdown, PDF, or JSON?",
+        "How do I back up all my workspace data?",
+        "Copy or export formatted tables to Word or Docs"
+      ],
+      "answer": "To export a single thread, click the **Export** icon in the top-right chat toolbar and select **Markdown (.md)**, **PDF**, or **JSON**. For a complete archive of all personal or workspace chats and uploaded files, go to **Settings > Data & Privacy > Export All Data**—we compile a downloadable `.zip` bundle and email you when it is ready (usually within 10 minutes). Next step: if you are migrating out or downgrading, wait until the export email arrives before removing projects or deleting your account.",
+      "keywords": [
+        "export",
+        "download chat",
+        "markdown",
+        "pdf export",
+        "json export",
+        "backup",
+        "archive",
+        "data portability"
+      ],
+      "tags": ["export", "backup", "data-portability", "formatting"],
+      "related_ids": ["faq-bil-002", "faq-sec-004", "faq-fea-004"],
+      "follow_up_prompts": [
+        "How do I permanently delete my account after exporting?",
+        "How long is deleted data retained?",
+        "Can I share a live link instead of exporting a PDF?"
+      ]
+    },
+    {
+      "id": "faq-int-001",
+      "category": "Integrations & API",
+      "question": "How do I generate an API key and authenticate REST API requests?",
+      "alternative_phrasings": [
+        "Where do I get my API token or secret key?",
+        "How do I call the NovaPulse API from Python or Node.js?",
+        "How do I rotate or revoke a leaked API key?"
+      ],
+      "answer": "Go to **Settings > Developer > API Keys** and click **Create Secret Key**. Give the key a descriptive name and scope (Read-Only or Full Access), then copy it immediately—for security, the full token is shown only once. Authenticate requests by passing `Authorization: Bearer YOUR_API_KEY` in the HTTP header to `https://api.novapulse.example/v1/`. Next step: never commit keys to Git; store them in environment variables, and if a key is ever exposed, click **Revoke** on that page and generate a replacement immediately.",
+      "keywords": [
+        "api key",
+        "secret token",
+        "bearer token",
+        "authentication",
+        "rest api",
+        "developer",
+        "rotate key",
+        "revoke key",
+        "sdk"
+      ],
+      "tags": ["api", "authentication", "developer-tools", "api-keys"],
+      "related_ids": ["faq-int-002", "faq-int-003", "faq-sec-002"],
+      "follow_up_prompts": [
+        "What are the API rate limits and error codes?",
+        "How do I configure webhooks for async responses?",
+        "Can I embed the FAQ widget on my website?"
+      ]
+    },
+    {
+      "id": "faq-int-002",
+      "category": "Integrations & API",
+      "question": "What are the API rate limits and how should I handle 429 errors?",
+      "alternative_phrasings": [
+        "Why am I getting HTTP 429 Too Many Requests?",
+        "Requests per minute limit for Pro vs Enterprise API",
+        "How to implement retries or backoff for the API"
+      ],
+      "answer": "Standard API keys allow **60 requests/minute** on Pro, **180 requests/minute** on Team, and custom burst quotas starting at **1,000 requests/minute** on Enterprise. Every response includes `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers so your client can pace traffic cleanly. Next step: if your app receives `429 Too Many Requests`, inspect the `Retry-After` header and use exponential backoff with jitter—or contact Developer Support for a higher Enterprise throughput quota.",
+      "keywords": [
+        "rate limit",
+        "429",
+        "too many requests",
+        "rpm",
+        "throttling",
+        "quota",
+        "retry-after",
+        "exponential backoff",
+        "headers"
+      ],
+      "tags": ["api", "rate-limits", "error-handling", "performance"],
+      "related_ids": ["faq-int-001", "faq-int-003", "faq-trb-005"],
+      "follow_up_prompts": [
+        "How do I set up webhooks instead of polling?",
+        "How do I check current API uptime and incidents?",
+        "How do I upgrade for higher API throughput?"
+      ]
+    },
+    {
+      "id": "faq-int-003",
+      "category": "Integrations & API",
+      "question": "How do webhooks work and how do I verify webhook signatures?",
+      "alternative_phrasings": [
+        "Can NovaPulse push events to my backend automatically?",
+        "How do I validate the X-NovaPulse-Signature header?",
+        "What happens if my webhook endpoint is temporarily down?"
+      ],
+      "answer": "Configure webhooks under **Settings > Developer > Webhooks** by registering an HTTPS endpoint and selecting events such as `document.indexed`, `chat.completed`, or `export.ready`. Each delivery includes an HMAC-SHA256 signature in the `X-NovaPulse-Signature` header computed with your endpoint's signing secret so you can verify authenticity before processing. Next step: return an HTTP `2xx` status within 5 seconds (process heavy work asynchronously); failed deliveries automatically retry with backoff up to 5 times over 12 hours.",
+      "keywords": [
+        "webhook",
+        "hmac",
+        "signature verification",
+        "callback url",
+        "events",
+        "async",
+        "retries",
+        "endpoint"
+      ],
+      "tags": ["webhooks", "api", "events", "security"],
+      "related_ids": ["faq-int-001", "faq-int-002", "faq-int-004"],
+      "follow_up_prompts": [
+        "Which native integrations like Slack or Zapier are available?",
+        "How do I rotate my API or webhook signing secret?",
+        "What are the API rate limits?"
+      ]
+    },
+    {
+      "id": "faq-int-004",
+      "category": "Integrations & API",
+      "question": "Which third-party integrations are supported (Slack, Microsoft Teams, Notion, Zapier)?",
+      "alternative_phrasings": [
+        "Can I connect NovaPulse to Slack or Teams?",
+        "Does it sync with Notion, Google Drive, or HubSpot?",
+        "How do I automate workflows using Zapier or Make?"
+      ],
+      "answer": "Native one-click connectors are available on Team and Enterprise plans for **Slack**, **Microsoft Teams**, **Google Drive**, **Notion**, **Zendesk**, and **HubSpot**, plus official **Zapier** and **Make** triggers/actions on all paid plans. Connect them from **Settings > Integrations** using OAuth—your team only sees synced documents they already have permission to view in the source tool. Next step: after linking Slack or Google Drive, run an initial **Sync Now** check and select which channels or folders should stay indexed.",
+      "keywords": [
+        "slack",
+        "microsoft teams",
+        "notion",
+        "google drive",
+        "zendesk",
+        "hubspot",
+        "zapier",
+        "make",
+        "connectors",
+        "oauth",
+        "sync"
+      ],
+      "tags": ["integrations", "slack", "notion", "automation"],
+      "related_ids": ["faq-int-005", "faq-acc-004", "faq-int-003"],
+      "follow_up_prompts": [
+        "How can I embed the chatbot widget on my website?",
+        "How do workspace permissions apply to synced files?",
+        "Can I trigger custom automations via webhooks?"
+      ]
+    },
+    {
+      "id": "faq-int-005",
+      "category": "Integrations & API",
+      "question": "How can I embed the AI FAQ chatbot widget on my website or help center?",
+      "alternative_phrasings": [
+        "Can I put this chatbot on my Shopify, WordPress, or React site?",
+        "How do I customize the widget colors and greeting message?",
+        "Does the embedded widget use my uploaded FAQ knowledge base?"
+      ],
+      "answer": "Open **Projects > [Your FAQ Project] > Deploy Widget**, customize the launcher color, greeting message, and allowed domains, and copy the lightweight `<script>` snippet into your site's `<head>` or React layout. The widget only answers from the knowledge base and FAQ files you publish to that project, and supports category chips and human-handoff links. Next step: add your production domain under **Allowed Origins** before publishing so unauthorized websites cannot embed your widget.",
+      "keywords": [
+        "embed widget",
+        "website chatbot",
+        "script tag",
+        "help center",
+        "shopify",
+        "wordpress",
+        "react",
+        "customize theme",
+        "allowed domains"
+      ],
+      "tags": ["widget", "embedding", "deployment", "customization"],
+      "related_ids": ["faq-int-004", "faq-fea-005", "faq-int-001"],
+      "follow_up_prompts": [
+        "How do I restrict answers strictly to my FAQ content?",
+        "Can I connect Zendesk for human support handoff?",
+        "How do I track widget usage via API or webhooks?"
+      ]
+    },
+    {
+      "id": "faq-trb-001",
+      "category": "Troubleshooting & Performance",
+      "question": "Why is the chatbot responding slowly or timing out mid-answer?",
+      "alternative_phrasings": [
+        "AI answers are taking forever or freezing halfway",
+        "Getting a 'Request timed out' or stream interrupted error",
+        "Why did the response cut off before finishing?"
+      ],
+      "answer": "Slow or cut-off responses usually happen when a thread has grown very long, multiple large files are attached at once, or a corporate VPN/proxy interrupts streaming connections (Server-Sent Events). First, click **Continue Generating** if an answer stops mid-sentence. Next step: start a fresh thread for a new topic, disable strict VPN/ad-blocker filtering for `*.novapulse.example`, and check our live Status Page if the delay happens across all projects.",
+      "keywords": [
+        "slow response",
+        "lag",
+        "timeout",
+        "freezing",
+        "cut off",
+        "incomplete answer",
+        "streaming error",
+        "vpn",
+        "latency"
+      ],
+      "tags": ["performance", "latency", "timeouts", "streaming"],
+      "related_ids": ["faq-trb-005", "faq-fea-003", "faq-trb-002"],
+      "follow_up_prompts": [
+        "How do I check if NovaPulse is experiencing an outage?",
+        "What are the context window limits for long threads?",
+        "Does clearing browser cache fix UI freezes?"
+      ]
+    },
+    {
+      "id": "faq-trb-002",
+      "category": "Troubleshooting & Performance",
+      "question": "What should I do if the app won't load, shows a blank screen, or loops on login?",
+      "alternative_phrasings": [
+        "Page keeps refreshing or stuck in a redirect loop",
+        "White screen after signing in",
+        "Which browsers are supported?"
+      ],
+      "answer": "NovaPulse supports the latest two versions of **Chrome, Edge, Firefox, and Safari**. Infinite login loops or blank screens are almost always caused by stale cookies, blocked third-party storage, or an aggressive browser extension. Next step: test in an **Incognito/Private window**; if it works there, clear site data for `novapulse.example` and allow cookies/WebSockets for our domain before signing back in.",
+      "keywords": [
+        "blank screen",
+        "white screen",
+        "login loop",
+        "redirect loop",
+        "wont load",
+        "browser cache",
+        "cookies",
+        "supported browsers",
+        "extension conflict"
+      ],
+      "tags": ["browser-issues", "cache", "login-loop", "compatibility"],
+      "related_ids": ["faq-acc-002", "faq-trb-001", "faq-trb-005"],
+      "follow_up_prompts": [
+        "How do I reset my password if login still fails?",
+        "How do I check service status?",
+        "How do I contact support with browser console logs?"
+      ]
+    },
+    {
+      "id": "faq-trb-003",
+      "category": "Troubleshooting & Performance",
+      "question": "Why did my document upload fail or show 'Unable to extract text'?",
+      "alternative_phrasings": [
+        "PDF upload stuck at 99% or rejected",
+        "File uploaded but the AI says it can't read anything inside",
+        "Password-protected PDF error"
+      ],
+      "answer": "Upload failures typically occur when a file exceeds your plan's size limit (10 MB Free / 50 MB Paid), is password-protected/encrypted, or is a scanned PDF without an embedded text layer. Remove any PDF password protection locally first and verify the file extension matches its real format. Next step: for image-based scans, re-upload with **Enable OCR Parsing** checked, or copy key sections into `.txt` or `.md` for instant, zero-error indexing.",
+      "keywords": [
+        "upload failed",
+        "unable to extract text",
+        "pdf error",
+        "stuck upload",
+        "encrypted pdf",
+        "password protected",
+        "scanned pdf",
+        "ocr",
+        "corrupted file"
+      ],
+      "tags": ["file-uploads", "pdf-issues", "ocr", "errors"],
+      "related_ids": ["faq-fea-002", "faq-trb-001", "faq-trb-004"],
+      "follow_up_prompts": [
+        "What file types and sizes are supported?",
+        "Why did the AI miss details inside my uploaded file?",
+        "How do I report a persistent bug to support?"
+      ]
+    },
+    {
+      "id": "faq-trb-004",
+      "category": "Troubleshooting & Performance",
+      "question": "What should I do if the AI gives an inaccurate, outdated, or off-topic answer?",
+      "alternative_phrasings": [
+        "The chatbot hallucinated or gave wrong information",
+        "Why is it ignoring the document I uploaded?",
+        "How do I report bad AI responses?"
+      ],
+      "answer": "If an answer looks off-topic or outdated, check two things: confirm your reference document is **Indexed** (green badge) in the sidebar, and enable **Strict Grounding Mode** so the model prioritizes your files over general knowledge. Ask follow-up prompts that name the exact section or filename (e.g., *'Using only Q4_Policy.pdf, summarize refund windows'*). Next step: click the **Thumbs Down** button under any flawed reply and pick a reason—this logs diagnostics for your workspace admin or our support team without exposing private content.",
+      "keywords": [
+        "wrong answer",
+        "inaccurate",
+        "outdated",
+        "hallucination",
+        "off-topic",
+        "ignored file",
+        "feedback",
+        "thumbs down",
+        "grounding"
+      ],
+      "tags": ["quality", "grounding", "feedback", "troubleshooting"],
+      "related_ids": ["faq-fea-005", "faq-fea-001", "faq-trb-003"],
+      "follow_up_prompts": [
+        "How does Strict Grounding Mode work?",
+        "How do I upload updated policy documents?",
+        "How do I contact technical support?"
+      ]
+    },
+    {
+      "id": "faq-trb-005",
+      "category": "Troubleshooting & Performance",
+      "question": "How do I check system outages and contact human support with diagnostics?",
+      "alternative_phrasings": [
+        "Is NovaPulse down right now?",
+        "Where can I talk to a real human support agent?",
+        "What info should I include in a bug report?"
+      ],
+      "answer": "Check real-time uptime and incident updates at **status.novapulse.example** (you can subscribe to email or Slack outage alerts there). If everything shows operational and you still need help, click **Help > Contact Support** inside the app to reach our support engineers—Pro and Team plans receive replies within **4 business hours** (24/7 priority SLA for Enterprise). Next step: attach your **Workspace ID**, the approximate timestamp (with timezone), and a screenshot of any error code so we can resolve your ticket in one reply.",
+      "keywords": [
+        "outage",
+        "is it down",
+        "status page",
+        "human support",
+        "contact support",
+        "live agent",
+        "ticket",
+        "bug report",
+        "sla"
+      ],
+      "tags": ["support", "status-page", "escalation", "diagnostics"],
+      "related_ids": ["faq-trb-001", "faq-trb-002", "faq-int-002"],
+      "follow_up_prompts": [
+        "Why is the app responding slowly right now?",
+        "How do I resolve login or browser loading errors?",
+        "What SLA comes with Enterprise plans?"
+      ]
+    },
+    {
+      "id": "faq-sec-001",
+      "category": "Privacy, Security & Compliance",
+      "question": "Are my chats and uploaded documents used to train AI models?",
+      "alternative_phrasings": [
+        "Does NovaPulse train on customer data?",
+        "How do I opt out of model training?",
+        "Is my confidential company data safe in prompts?"
+      ],
+      "answer": "**No for all paid plans (Pro, Team, Enterprise) and API traffic:** your prompts, completions, and uploaded files are never used to train foundation models. On the **Free** tier, anonymized usage snippets may be reviewed for abuse prevention or quality unless you opt out. Next step: Free-tier users can turn off training/improvement sharing immediately under **Settings > Data & Privacy > Model Improvement Opt-Out**—it takes effect instantly with no feature loss.",
+      "keywords": [
+        "model training",
+        "train on data",
+        "privacy",
+        "confidential",
+        "opt out",
+        "intellectual property",
+        "nda",
+        "zero retention"
+      ],
+      "tags": ["data-privacy", "model-training", "opt-out", "confidentiality"],
+      "related_ids": ["faq-sec-002", "faq-sec-003", "faq-fea-004"],
+      "follow_up_prompts": [
+        "How is my data encrypted and stored?",
+        "Are you GDPR and SOC 2 compliant?",
+        "How long are deleted chats retained?"
+      ]
+    },
+    {
+      "id": "faq-sec-002",
+      "category": "Privacy, Security & Compliance",
+      "question": "How does NovaPulse encrypt and secure stored data and traffic?",
+      "alternative_phrasings": [
+        "What encryption standards do you use?",
+        "Where are your servers hosted?",
+        "How are API keys and uploaded files protected?"
+      ],
+      "answer": "All traffic between your browser, API clients, and our servers is encrypted using **TLS 1.3**, and all stored chats, vector indexes, and uploaded documents are encrypted at rest with **AES-256** (with optional customer-managed keys on Enterprise). Workspaces are logically isolated, and sensitive secrets like API tokens are hashed or stored in dedicated hardware security modules. Next step: review **Settings > Security** to enforce 2FA across your team and configure session timeout durations.",
+      "keywords": [
+        "encryption",
+        "tls",
+        "aes-256",
+        "data center",
+        "hosting",
+        "security",
+        "hsm",
+        "isolation",
+        "at rest",
+        "in transit"
+      ],
+      "tags": ["encryption", "security-architecture", "infrastructure"],
+      "related_ids": ["faq-sec-003", "faq-acc-003", "faq-sec-001"],
+      "follow_up_prompts": [
+        "Do you have SOC 2 Type II or GDPR compliance?",
+        "How do I enforce 2FA for all workspace members?",
+        "Are prompts used for AI model training?"
+      ]
+    },
+    {
+      "id": "faq-sec-003",
+      "category": "Privacy, Security & Compliance",
+      "question": "What compliance certifications do you hold (SOC 2, GDPR, HIPAA) and how do I get a DPA?",
+      "alternative_phrasings": [
+        "Are you SOC 2 Type II or ISO 27001 certified?",
+        "Where can I request a Data Processing Addendum (DPA)?",
+        "Can healthcare companies use NovaPulse under HIPAA?"
+      ],
+      "answer": "NovaPulse is **SOC 2 Type II** audited and **GDPR** compliant, offering EU or US data-residency selection on Team and Enterprise plans. **HIPAA** support with a signed Business Associate Agreement (BAA) is available exclusively on Enterprise workspaces. Next step: visit our Trust Center at **trust.novapulse.example** to download our latest SOC 2 summary report, or sign our pre-countersigned **DPA** under **Settings > Legal & Compliance**.",
+      "keywords": [
+        "soc 2",
+        "gdpr",
+        "hipaa",
+        "baa",
+        "dpa",
+        "data residency",
+        "eu hosting",
+        "iso 27001",
+        "compliance",
+        "trust center"
+      ],
+      "tags": ["compliance", "gdpr", "soc2", "hipaa", "legal"],
+      "related_ids": ["faq-sec-002", "faq-sec-001", "faq-acc-005"],
+      "follow_up_prompts": [
+        "Do you support SAML SSO for enterprise compliance?",
+        "How is customer data encrypted?",
+        "How do I request permanent data deletion?"
+      ]
+    },
+    {
+      "id": "faq-sec-004",
+      "category": "Privacy, Security & Compliance",
+      "question": "How long are deleted chats kept, and how do I permanently delete my account?",
+      "alternative_phrasings": [
+        "How do I erase my account and all personal data?",
+        "If I delete a conversation, is it really gone?",
+        "GDPR right to be forgotten / data erasure request"
+      ],
+      "answer": "When you delete a chat or uploaded file, it disappears from your workspace immediately and is purged from primary databases and backups within **30 days**. To permanently close your account and trigger full erasure, cancel any active paid subscription first, then go to **Settings > Account > Delete Account** and confirm via email. Next step: download a full backup under **Settings > Data & Privacy > Export All Data** before confirming deletion, as permanent erasure cannot be undone.",
+      "keywords": [
+        "delete account",
+        "close account",
+        "data retention",
+        "purge",
+        "right to be forgotten",
+        "gdpr erasure",
+        "delete chat",
+        "permanent deletion"
+      ],
+      "tags": ["account-deletion", "data-retention", "gdpr", "privacy"],
+      "related_ids": ["faq-fea-006", "faq-bil-004", "faq-sec-003"],
+      "follow_up_prompts": [
+        "How do I export all my chats before deleting?",
+        "How do I cancel my paid subscription first?",
+        "Where can I review your GDPR compliance details?"
+      ]
+    }
+  ]
+}
