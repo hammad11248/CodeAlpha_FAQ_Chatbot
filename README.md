@@ -1,6 +1,6 @@
-# NovaPulse FAQ Chatbot
+# CodeAlpha_FAQ_Chatbot
 
-[![Tests](https://github.com/hammad11248/novapulse-faq-chatbot/actions/workflows/tests.yml/badge.svg)](https://github.com/hammad11248/novapulse-faq-chatbot/actions/workflows/tests.yml)
+[![Tests](https://github.com/hammad11248/CodeAlpha_FAQ_Chatbot/actions/workflows/tests.yml/badge.svg)](https://github.com/hammad11248/CodeAlpha_FAQ_Chatbot/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
@@ -70,8 +70,8 @@ app.py (Streamlit Chat UI: badges, follow-up chips, transparency panel, KB explo
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/hammad11248/novapulse-faq-chatbot.git
-cd novapulse-faq-chatbot
+git clone https://github.com/hammad11248/CodeAlpha_FAQ_Chatbot.git
+cd CodeAlpha_FAQ_Chatbot
 ```
 
 ### 2. Create a virtual environment and install dependencies
